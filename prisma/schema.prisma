@@ -1,26 +1,20 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
 
-
+// MUDAMOS AQUI PARA SQLITE
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider = "sqlite"
+  url      = "file:./dev.db"
 }
 
 model User {
-  id       Int    @id @default(autoincrement())
-  name     String
-  email    String @unique
-  password String
-  createdAt DateTime @default(now())
-  hashedRefreshToken String?  // <-- Novo campo opcional
+  id                 Int      @id @default(autoincrement())
+  name               String
+  email              String   @unique
+  password           String
+  createdAt          DateTime @default(now())
+  hashedRefreshToken String?  
 }
 
 model Aluno {
@@ -29,5 +23,15 @@ model Aluno {
   email     String   @unique
   telefone  String
   createdAt DateTime @default(now())
+  mensalidades Mensalidade[] 
 }
 
+model Mensalidade {
+  id        Int      @id @default(autoincrement())
+  valor     Float
+  status    String   
+  vencimento DateTime
+  createdAt DateTime @default(now())
+  alunoId   Int
+  aluno     Aluno    @relation(fields: [alunoId], references: [id])
+}
